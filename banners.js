@@ -40,6 +40,10 @@
         : '<div class="' + cls + '">' + img + '</div>';
     }
 
+    // Foto ilustrativa: fica à direita, em tons da marca, sumindo em degradê para a esquerda
+    if (b.image_url) {
+      img = '<div class="banner-photo" aria-hidden="true"><img src="' + esc(b.image_url) + '" alt="" loading="lazy"></div>';
+    }
     var content = '<div class="banner-content">' +
       (b.eyebrow ? '<span class="banner-eyebrow">' + esc(b.eyebrow) + '</span>' : '') +
       (b.title ? '<h2>' + esc(b.title) + '</h2>' : '') +
@@ -112,6 +116,13 @@
       self.dotsEl.appendChild(d);
     });
     this.root.classList.toggle('single', slides.length < 2);
+    // fotos verticais/estreitas aparecem inteiras (sem zoom exagerado)
+    this.root.querySelectorAll('.banner-photo img').forEach(function (im) {
+      var mark = function () {
+        if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.25) im.parentNode.classList.add('is-narrow');
+      };
+      if (im.complete) mark(); else im.addEventListener('load', mark);
+    });
     this.syncLinks();
     this.restart();
   };

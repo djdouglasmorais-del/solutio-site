@@ -126,6 +126,11 @@
           { key: 'pdaf_text', label: 'Texto do banner', type: 'textarea' },
           { key: 'pdaf_cta', label: 'Texto do botão' },
         ]},
+        { title: 'Faixa discreta — Condomínios (sem link)', fields: [
+          { key: 'condo_eyebrow', label: 'Etiqueta' },
+          { key: 'condo_title', label: 'Título' },
+          { key: 'condo_text', label: 'Texto' },
+        ]},
       ],
     },
     {

@@ -127,7 +127,10 @@ body.admin-body{
   color:#fff; display:flex; align-items:center;
 }
 .bm-preview img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.bm-preview.has-img:not(.only-img)::after{ content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(11,29,58,.9), rgba(11,29,58,.2)); }
+.bm-preview.has-img:not(.only-img) img{
+  left:auto; right:0; width:60%; filter: grayscale(1) sepia(.35) hue-rotate(180deg) saturate(1.6) brightness(.75); opacity:.8;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 100%); mask-image: linear-gradient(to left, #000 35%, transparent 100%);
+}
 .bm-pv-text{ position:relative; z-index:1; padding:12px 14px; display:flex; flex-direction:column; gap:3px; max-width:85%; }
 .bm-pv-text em{ font-style:normal; font-size:8.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--gold-light); }
 .bm-pv-text b{ font-size:12.5px; line-height:1.2; }
