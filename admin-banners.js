@@ -39,7 +39,7 @@
     el.status = root.querySelector('#bmStatus');
     el.save = root.querySelector('#bmSave');
     root.querySelector('#bmAdd').addEventListener('click', function () {
-      items.push({ id: null, active: true, image_url: '', eyebrow: '', title: 'Novo banner', subtitle: '', cta_label: '', cta_url: '' });
+      items.push({ id: null, active: true, photo_color: false, image_url: '', eyebrow: '', title: 'Novo banner', subtitle: '', cta_label: '', cta_url: '' });
       markDirty();
       render();
       var cards = el.list.querySelectorAll('.bm-item');
@@ -68,7 +68,7 @@
       (it.eyebrow ? '<em>' + esc(it.eyebrow) + '</em>' : '') +
       (it.title ? '<b>' + esc(it.title) + '</b>' : '') +
       (it.cta_label ? '<i>' + esc(it.cta_label) + ' →</i>' : '') + '</div>' : '';
-    return '<div class="bm-preview' + (it.image_url ? ' has-img' : '') + (it.image_url && !hasText ? ' only-img' : '') + '">' + bg + txt + '</div>';
+    return '<div class="bm-preview' + (it.image_url ? ' has-img' : '') + (it.photo_color ? ' color' : '') + (it.image_url && !hasText ? ' only-img' : '') + '">' + bg + txt + '</div>';
   }
 
   function field(i, key, label, val, opts) {
@@ -103,7 +103,8 @@
                 '<input type="file" accept="image/jpeg,image/png,image/webp" data-i="' + i + '" data-act="file" hidden></label>' +
               (it.image_url ? '<button type="button" class="link-btn" data-act="noimg" data-i="' + i + '">Remover imagem</button>' : '') +
             '</div>' +
-            '<div class="hint">Opcional · JPG, PNG ou WebP.</div>' +
+            (it.image_url ? '<label class="bm-switch bm-color"><input type="checkbox" data-i="' + i + '" data-f="photo_color"' + (it.photo_color ? ' checked' : '') + '> Manter foto colorida</label>' : '') +
+            '<div class="hint">Opcional · JPG, PNG ou WebP. Por padrão a foto fica nos tons da marca.</div>' +
           '</div>' +
           '<div class="bm-right">' +
             field(i, 'eyebrow', 'Etiqueta (texto pequeno em dourado)', it.eyebrow, { ph: 'Ex.: Novidade' }) +
@@ -126,6 +127,10 @@
     if (t.dataset.f === 'active') {
       it.active = t.checked;
       t.closest('.bm-item').classList.toggle('is-off', !t.checked);
+    } else if (t.dataset.f === 'photo_color') {
+      it.photo_color = t.checked;
+      var pv0 = t.closest('.bm-item').querySelector('.bm-preview');
+      if (pv0) pv0.outerHTML = preview(it);
     } else {
       it[t.dataset.f] = t.value;
       var pv = t.closest('.bm-item').querySelector('.bm-preview');
@@ -201,7 +206,7 @@
     if (!el.list) {
       shell();
       el.list.addEventListener('input', onInput);
-      el.list.addEventListener('change', function (e) { if (e.target.dataset.f === 'active') onInput(e); onFile(e); });
+      el.list.addEventListener('change', function (e) { if (e.target.dataset.f === 'active' || e.target.dataset.f === 'photo_color') onInput(e); onFile(e); });
       el.list.addEventListener('click', onClick);
     }
     status('Carregando banners...', '');
@@ -209,7 +214,7 @@
       .then(function (res) {
         if (res.error) { status('Erro ao carregar banners: ' + res.error.message, 'err'); return; }
         items = res.data.map(function (r) {
-          return { id: r.id, active: r.active, image_url: r.image_url || '', eyebrow: r.eyebrow || '', title: r.title || '', subtitle: r.subtitle || '', cta_label: r.cta_label || '', cta_url: r.cta_url || '' };
+          return { id: r.id, active: r.active, photo_color: !!r.photo_color, image_url: r.image_url || '', eyebrow: r.eyebrow || '', title: r.title || '', subtitle: r.subtitle || '', cta_label: r.cta_label || '', cta_url: r.cta_url || '' };
         });
         removed = [];
         dirty = false;
@@ -224,7 +229,7 @@
     status('Salvando banners...', '');
     var rows = items.map(function (it, i) {
       var row = {
-        position: i + 1, active: !!it.active,
+        position: i + 1, active: !!it.active, photo_color: !!it.photo_color,
         image_url: it.image_url || null, eyebrow: it.eyebrow.trim() || null, title: it.title.trim() || null,
         subtitle: it.subtitle.trim() || null, cta_label: it.cta_label.trim() || null, cta_url: it.cta_url.trim() || null,
       };

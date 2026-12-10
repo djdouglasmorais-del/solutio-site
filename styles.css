@@ -980,6 +980,15 @@ body{ transition: background-color .3s ease, color .3s ease; }
 .banner-slide.has-image .banner-content{ position:relative; z-index:2; }
 .banner-slide.is-active .banner-photo img{ animation: bannerPhoto 9s ease-out both; }
 @keyframes bannerPhoto{ from{ transform: scale(1.06); } to{ transform: scale(1); } }
+/* opção "manter foto colorida" (ex.: marca de terceiros que precisa ser reconhecida) */
+.banner-photo.keep-color{
+  width: 64%;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 64%, rgba(0,0,0,.35) 86%, transparent 100%);
+          mask-image: linear-gradient(to left, #000 0%, #000 64%, rgba(0,0,0,.35) 86%, transparent 100%);
+}
+.banner-slide.is-active .banner-photo.keep-color img{ animation:none; }
+.banner-photo.keep-color img{ filter:none; opacity:1; object-position: right center; }
+.banner-photo.keep-color::after, .banner-photo.keep-color::before{ display:none; }
 /* foto vertical: mostrada inteira, encostada à direita; a caixa da foto
    fica do tamanho exato da imagem, e o degradê vale para foto e tinta juntas */
 .banner-photo.is-narrow{
@@ -1088,6 +1097,8 @@ body{ transition: background-color .3s ease, color .3s ease; }
     -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
             mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%); }
   .banner-photo img{ opacity:.45; object-position: center 30%; }
+  .banner-photo.keep-color{ width:100%; }
+  .banner-photo.keep-color img{ opacity:.28; }
   .banner-controls{ left:24px; right:16px; bottom:20px; }
   .banner-arrow{ width:38px; height:38px; }
   .quick-links{ grid-template-columns: 1fr; gap:12px; margin-top:14px; }

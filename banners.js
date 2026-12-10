@@ -42,7 +42,7 @@
 
     // Foto ilustrativa: fica à direita, em tons da marca, sumindo em degradê para a esquerda
     if (b.image_url) {
-      img = '<div class="banner-photo" aria-hidden="true"><img src="' + esc(b.image_url) + '" alt="" loading="lazy"></div>';
+      img = '<div class="banner-photo' + (b.photo_color ? ' keep-color' : '') + '" aria-hidden="true"><img src="' + esc(b.image_url) + '" alt="" loading="lazy"></div>';
     }
     var content = '<div class="banner-content">' +
       (b.eyebrow ? '<span class="banner-eyebrow">' + esc(b.eyebrow) + '</span>' : '') +
