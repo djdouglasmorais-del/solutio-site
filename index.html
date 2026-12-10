@@ -58,8 +58,73 @@
 
 <main>
 
+<!-- ============ BANNERS DO TOPO (carrossel editável pelo painel) ============ -->
+<section class="top-banners" id="inicio">
+  <div class="container">
+    <div class="banner-carousel" id="bannerCarousel" role="region" aria-roledescription="carrossel" aria-label="Destaques da Solutio">
+      <div class="banner-track" id="bannerTrack">
+        <div class="banner-slide is-active">
+          <div class="banner-content">
+            <span class="banner-eyebrow">10 anos de parceria</span>
+            <h2>Prestação de contas do PDAF, PDDE e recursos próprios</h2>
+            <p>Assessoria e confecção junto às escolas públicas, Unidades Executoras e à Secretaria de Educação do DF.</p>
+            <a href="#contato" class="btn btn-gold btn-sm">Falar sobre PDAF/PDDE →</a>
+          </div>
+          <img class="banner-emblem" src="banner-emblema.png" alt="" aria-hidden="true">
+        </div>
+        <div class="banner-slide">
+          <div class="banner-content">
+            <span class="banner-eyebrow">Consulte e valide online</span>
+            <h2>Certidões negativas e cartão CNPJ</h2>
+            <p>Receita Federal, FGTS, GDF e TST reunidos em um só lugar, com os links oficiais atualizados.</p>
+            <a href="certidoes.html" class="btn btn-gold btn-sm">Acessar certidões →</a>
+          </div>
+          <img class="banner-emblem" src="banner-emblema.png" alt="" aria-hidden="true">
+        </div>
+        <div class="banner-slide">
+          <div class="banner-content">
+            <span class="banner-eyebrow">Portal do cliente</span>
+            <h2>Envie seus documentos com segurança</h2>
+            <p>Use o iDocumentos, nosso portal para clientes: rápido, organizado e com sigilo.</p>
+            <a href="https://sistemaidocumentos.com.br/areadocliente/home/logar/" class="btn btn-gold btn-sm" target="_blank" rel="noopener">Acessar o iDocumentos →</a>
+          </div>
+          <img class="banner-emblem" src="banner-emblema.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <div class="banner-controls">
+        <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Escolher destaque"></div>
+        <div class="banner-arrows">
+          <button type="button" class="banner-arrow" id="bannerPrev" aria-label="Destaque anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="banner-arrow" id="bannerNext" aria-label="Próximo destaque"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a class="quick-card" href="certidoes.html">
+        <span class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="quick-text">
+          <span class="quick-eyebrow" data-cms="quick1_eyebrow">Consulte e valide online</span>
+          <strong data-cms="quick1_title">Certidões negativas e CNPJ</strong>
+          <span class="quick-desc" data-cms="quick1_desc">Receita Federal, FGTS, GDF e TST com os links oficiais.</span>
+        </span>
+        <span class="quick-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="quick-card" href="pdaf-pdde.html">
+        <span class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span>
+        <span class="quick-text">
+          <span class="quick-eyebrow" data-cms="quick2_eyebrow">Assessoria especializada</span>
+          <strong data-cms="quick2_title">PDAF / PDDE</strong>
+          <span class="quick-desc" data-cms="quick2_desc">Legislação, normativas e links úteis para as escolas.</span>
+        </span>
+        <span class="quick-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ HERO ============ -->
-<section class="hero" id="inicio">
+<section class="hero" id="sobre">
   <div class="container hero-grid">
     <div>
       <span class="hero-badge">
@@ -556,5 +621,6 @@
 <script src="supabase-config.js"></script>
 <script src="script.js"></script>
 <script src="content-loader.js"></script>
+<script src="banners.js"></script>
 </body>
 </html>

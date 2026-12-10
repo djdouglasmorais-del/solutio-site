@@ -58,6 +58,31 @@
       ],
     },
     {
+      title: 'Acesso rápido e páginas de links (Certidões, PDAF/PDDE)',
+      subgroups: [
+        { title: 'Card 1 (abaixo dos banners) — Certidões', fields: [
+          { key: 'quick1_eyebrow', label: 'Etiqueta' },
+          { key: 'quick1_title', label: 'Título' },
+          { key: 'quick1_desc', label: 'Descrição' },
+        ]},
+        { title: 'Card 2 (abaixo dos banners) — PDAF/PDDE', fields: [
+          { key: 'quick2_eyebrow', label: 'Etiqueta' },
+          { key: 'quick2_title', label: 'Título' },
+          { key: 'quick2_desc', label: 'Descrição' },
+        ]},
+        { title: 'Página de Certidões', fields: [
+          { key: 'certidoes_title', label: 'Título da página' },
+          { key: 'certidoes_lead', label: 'Texto de apresentação', type: 'textarea' },
+          { key: 'links_certidoes', label: 'Links (um por linha)', type: 'textarea', rows: 8, hint: 'Um link por linha, no formato: <strong>Título | descrição | endereço</strong>. Ex.: Receita Federal — CND | Emissão da certidão | https://servicos.receitafederal.gov.br/servico/certidoes' },
+        ]},
+        { title: 'Página PDAF / PDDE', fields: [
+          { key: 'pdaf_page_title', label: 'Título da página' },
+          { key: 'pdaf_page_lead', label: 'Texto de apresentação', type: 'textarea' },
+          { key: 'links_pdaf', label: 'Links (um por linha)', type: 'textarea', rows: 10, hint: 'Um link por linha, no formato: <strong>Título | descrição | endereço</strong>. Ex.: Receita Federal — CND | Emissão da certidão | https://servicos.receitafederal.gov.br/servico/certidoes' },
+        ]},
+      ],
+    },
+    {
       title: 'Serviços',
       fields: [
         { key: 'services_eyebrow', label: 'Etiqueta da seção' },
@@ -280,7 +305,7 @@
     var id = 'f_' + f.key;
     var hint = f.hint ? '<div class="hint">' + f.hint + '</div>' : '';
     if (f.type === 'textarea') {
-      return '<div class="field"><label for="' + id + '">' + f.label + '</label><textarea id="' + id + '" data-key="' + f.key + '"></textarea>' + hint + '</div>';
+      return '<div class="field"><label for="' + id + '">' + f.label + '</label><textarea id="' + id + '" data-key="' + f.key + '"' + (f.rows ? ' rows="' + f.rows + '" class="tall"' : '') + '></textarea>' + hint + '</div>';
     }
     return '<div class="field"><label for="' + id + '">' + f.label + '</label><input id="' + id + '" data-key="' + f.key + '" type="text">' + hint + '</div>';
   }
@@ -340,6 +365,7 @@
         els.userEmail.textContent = session.user.email;
         showView('app');
         loadContent();
+        if (window.SolutioBanners) window.SolutioBanners.load(supabase);
       });
   }
 
@@ -474,6 +500,8 @@
   }
 
   function saveContent() {
+    // o botão de baixo salva tudo, inclusive os banners que tiverem mudanças
+    if (window.SolutioBanners) window.SolutioBanners.saveIfDirty();
     var rows = [];
     allFieldEls().forEach(function (el) {
       rows.push({ key: el.getAttribute('data-key'), value: el.value });
