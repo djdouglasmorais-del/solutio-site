@@ -1331,3 +1331,8 @@ body{ transition: background-color .3s ease, color .3s ease; }
 [data-theme="dark"] .agenda-legend li.due-warn{ background: rgba(240,180,67,.1); border-color: rgba(240,180,67,.55); }
 [data-theme="dark"] .legend-left em.legend-warn{ color:#f3cf86; }
 [data-theme="dark"] .legend-warn b{ color:#ffe2a6; }
+
+/* Faixa de condomínios: respiro equilibrado acima (cards) e abaixo (Quem somos) */
+.condo-note{ margin-top: 36px; }
+.services{ padding-bottom: 36px; }
+@media (max-width: 640px){ .condo-note{ margin-top: 28px; } .services{ padding-bottom: 28px; } }
