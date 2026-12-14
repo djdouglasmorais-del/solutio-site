@@ -94,6 +94,31 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const TAX_DAYS = window.TAX_DAYS;
 
+  // Feriados nacionais de data fixa (mês-dia). Feriados móveis (Carnaval,
+  // Sexta-feira Santa, Corpus Christi) e locais não entram: a nota da agenda
+  // já orienta a confirmar com a equipe.
+  const FIXED_HOLIDAYS = {
+    '1-1': 'Confraternização Universal', '4-21': 'Tiradentes', '5-1': 'Dia do Trabalho',
+    '9-7': 'Independência', '10-12': 'Nossa Senhora Aparecida', '11-2': 'Finados',
+    '11-15': 'Proclamação da República', '11-20': 'Consciência Negra', '12-25': 'Natal',
+  };
+  const WEEKDAYS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  // Por que o dia não é útil (ou null se for dia útil)
+  function nonBusinessReason(date) {
+    const wd = date.getDay();
+    if (wd === 0) return 'no domingo';
+    if (wd === 6) return 'no sábado';
+    const h = FIXED_HOLIDAYS[(date.getMonth() + 1) + '-' + date.getDate()];
+    return h ? 'em feriado (' + h + ')' : null;
+  }
+  function previousBusinessDay(date) {
+    const d = new Date(date);
+    do { d.setDate(d.getDate() - 1); } while (nonBusinessReason(d));
+    return d;
+  }
+
   function renderCalendar() {
     const now = new Date();
     const year = now.getFullYear();
@@ -125,6 +150,12 @@ document.addEventListener('DOMContentLoaded', () => {
       cell.className = 'cal-cell';
       const info = TAX_DAYS[d];
       if (info) cell.classList.add('tagged');
+      const reason = info ? nonBusinessReason(new Date(year, month, d)) : null;
+      if (reason) {
+        const prev = previousBusinessDay(new Date(year, month, d));
+        cell.classList.add('due-warn');
+        cell.title = 'Vence ' + reason + '. Antecipe para ' + WEEKDAYS[prev.getDay()] + ', ' + pad2(prev.getDate()) + '/' + pad2(prev.getMonth() + 1) + '.';
+      }
       if (d === today) cell.classList.add('today');
 
       const num = document.createElement('span');
@@ -138,21 +169,39 @@ document.addEventListener('DOMContentLoaded', () => {
         tag.textContent = info.tag;
         cell.appendChild(tag);
       }
+      if (reason) {
+        const warn = document.createElement('span');
+        warn.className = 'cal-warn';
+        warn.setAttribute('aria-hidden', 'true');
+        warn.textContent = '!';
+        cell.appendChild(warn);
+      }
       grid.appendChild(cell);
     }
 
     // legenda lateral
     const legend = document.getElementById('agendaLegend');
     legend.innerHTML = '';
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     Object.keys(TAX_DAYS).sort((a,b) => a - b).forEach(day => {
       const info = TAX_DAYS[day];
       const li = document.createElement('li');
+      const dayNum = parseInt(day, 10);
+      const reason = dayNum <= daysInMonth ? nonBusinessReason(new Date(year, month, dayNum)) : null;
+      let warnHtml = '';
+      if (reason) {
+        const prev = previousBusinessDay(new Date(year, month, dayNum));
+        li.classList.add('due-warn');
+        warnHtml = `<em class="legend-warn">⚠ Vence ${esc(reason)}. Alguns tributos são prorrogados e outros antecipados: para não correr risco, pague até <b>${WEEKDAYS[prev.getDay()]}, ${pad2(prev.getDate())}/${pad2(prev.getMonth() + 1)}</b>.</em>`;
+      }
       li.innerHTML = `
         <div class="legend-left">
-          <span class="legend-day">${day}</span>
-          <div><strong>${info.tag}</strong><span>${info.escopo}</span></div>
+          <span class="legend-day">${esc(day)}</span>
+          <div><strong>${esc(info.tag)}</strong><span>${esc(info.escopo)}</span>${warnHtml}</div>
         </div>
-        <svg class="legend-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        ${reason
+          ? '<svg class="legend-alert" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>'
+          : '<svg class="legend-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>'}
       `;
       legend.appendChild(li);
     });
