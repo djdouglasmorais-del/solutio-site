@@ -79,6 +79,11 @@
           { key: 'certidoes_lead', label: 'Texto de apresentação', type: 'textarea' },
           { key: 'links_certidoes', label: 'Links (um por linha)', type: 'textarea', rows: 8, hint: 'Um link por linha, no formato: <strong>Título | descrição | endereço</strong>. Ex.: Receita Federal — CND | Emissão da certidão | https://servicos.receitafederal.gov.br/servico/certidoes' },
         ]},
+        { title: 'Página Utilitários', fields: [
+          { key: 'util_page_title', label: 'Título da página' },
+          { key: 'util_page_lead', label: 'Texto de apresentação', type: 'textarea' },
+          { key: 'links_utilitarios', label: 'Links (um por linha)', type: 'textarea', rows: 16, hint: 'Um link por linha: <strong>Título | endereço</strong> (ou Título | descrição | endereço). Para começar uma categoria, escreva uma linha com <strong># Nome da categoria</strong>.' },
+        ]},
         { title: 'Página PDAF / PDDE', fields: [
           { key: 'pdaf_page_title', label: 'Título da página' },
           { key: 'pdaf_page_lead', label: 'Texto de apresentação', type: 'textarea' },
@@ -172,9 +177,6 @@
         { key: 'tools_subtitle', label: 'Subtítulo', type: 'textarea' },
       ],
       subgroups: [
-        { title: '1. Artigos', fields: [
-          { key: 'tool1_title', label: 'Título' }, { key: 'tool1_desc', label: 'Descrição' }, { key: 'tool1_url', label: 'Link', type: 'url' },
-        ]},
         { title: '2. iDocumentos', fields: [
           { key: 'tool2_title', label: 'Título' }, { key: 'tool2_desc', label: 'Descrição' }, { key: 'tool2_url', label: 'Link', type: 'url' },
         ]},

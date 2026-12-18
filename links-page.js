@@ -35,7 +35,56 @@
     }).join('');
   }
 
+  // ---------- Modo com categorias (linhas "# Categoria") ----------
+  function parseGroups(text) {
+    var groups = [], cur = null;
+    String(text || '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      if (line.charAt(0) === '#') { cur = { title: line.replace(/^#+\s*/, ''), items: [] }; groups.push(cur); return; }
+      var it = parse(line)[0];
+      if (!it) return;
+      if (!cur) { cur = { title: 'Links', items: [] }; groups.push(cur); }
+      cur.items.push(it);
+    });
+    return groups.filter(function (g) { return g.items.length; });
+  }
+  function renderGroups(list, groups) {
+    list.innerHTML = groups.map(function (g) {
+      return '<section class="link-group"><h2>' + esc(g.title) + ' <span>' + g.items.length + '</span></h2><div class="link-grid">' +
+        g.items.map(function (it) {
+          var host = '';
+          try { host = new URL(it.url).hostname.replace(/^www\./, ''); } catch (e) {}
+          return '<a class="link-chip" href="' + esc(it.url) + '" target="_blank" rel="noopener"><span><strong>' + esc(it.title) + '</strong><small>' + esc(host) + '</small></span>' + EXT + '</a>';
+        }).join('') + '</div></section>';
+    }).join('');
+    applyFilter();
+  }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function applyFilter() {
+    var input = document.getElementById('linkFilter');
+    var list = document.getElementById('linkList');
+    if (!input || !list) return;
+    var words = norm(input.value).split(/\s+/).filter(Boolean);
+    var total = 0;
+    list.querySelectorAll('.link-group').forEach(function (g) {
+      var groupTitle = norm(g.querySelector('h2').textContent);
+      var shown = 0;
+      g.querySelectorAll('.link-chip').forEach(function (c) {
+        var hay = groupTitle + ' ' + norm(c.textContent);
+        var ok = words.every(function (w) { return hay.indexOf(w) > -1; });
+        c.hidden = !ok; if (ok) shown++;
+      });
+      g.hidden = shown === 0; total += shown;
+    });
+    var empty = document.getElementById('linkEmpty');
+    if (empty) empty.hidden = total > 0;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    var filter = document.getElementById('linkFilter');
+    if (filter) filter.addEventListener('input', applyFilter);
+
     // cabeçalho, menu do celular, ano e botão claro/escuro
     var header = document.getElementById('siteHeader');
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 12); };
@@ -81,7 +130,13 @@
     })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
-        var items = rows && rows[0] ? parse(rows[0].value) : [];
+        var value = rows && rows[0] ? rows[0].value : '';
+        if (list.hasAttribute('data-grouped')) {
+          var groups = parseGroups(value);
+          if (groups.length) renderGroups(list, groups);
+          return;
+        }
+        var items = parse(value);
         if (items.length) render(list, items);
       })
       .catch(function (err) { console.warn('[Solutio] usando a lista de links padrão.', err); });
